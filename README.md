@@ -9,7 +9,9 @@ Get a code review or implementation plan from Claude Opus and have GPT Astra che
 /cross-check plan how to make webhook retries idempotent
 ```
 
-With no arguments, the command reviews staged, unstaged, and untracked changes. It asks the reviewers to report in the current conversation without editing files or posting to your PR. These are prompt instructions; OpenCode's agent permissions still apply.
+With no target (`/cross-check` or `/cross-check blind`), the command reviews uncommitted changes first. If the tree is clean, it uses the PR, commit, or plan you were just discussing. For example, running `/cross-check` right after pushing a fix to a PR reviews the full PR at that push. To review only the fix, use `/cross-check review commit <sha>`. With a clean tree and no current target, it stops.
+
+The command asks the reviewers to report in the current conversation without editing files or posting to your PR. These are prompt instructions; OpenCode's agent permissions still apply.
 
 ## Install globally
 

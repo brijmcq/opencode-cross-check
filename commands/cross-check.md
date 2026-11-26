@@ -8,10 +8,14 @@ Task: $ARGUMENTS
 
 Run a read-only cross-check. Keep the results in this conversation. Do not edit files, implement the plan, or post comments or issues. Pass these constraints to each reviewer.
 
-Establish the target once: the requested diff, PR, or planning question. If no task was supplied, review the current uncommitted changes (staged, unstaged, and untracked). If that target is empty, say so and stop. Give each reviewer the same target, base/head revisions where applicable, and relevant user requirements. Ask reviewers to inspect the repository themselves.
+If the first word of the task is `blind`, select blind mode and remove that word before resolving the target. An explicit target always wins, even if its diff is empty.
+
+With no target, review staged, unstaged, and untracked changes if present. If the working tree is clean, use the work just discussed in this conversation: a PR that was just updated, a commit that was just made, or a plan awaiting review. For a push to a PR, review the full PR diff at the reported push, not just its last commit. Resolve the repository and revisions read-only; if the target is ambiguous or cannot be resolved, ask rather than guessing. With a clean tree and no current target in the conversation, stop without launching reviewers.
+
+State the selected target and give each reviewer the same scope, base/head revisions where applicable, and relevant user requirements. Ask reviewers to inspect the repository themselves.
 
 - **Default:** Ask a fresh `general` subagent using `claude-agent/opus` to review the target or draft the requested plan. When its report arrives, verify it yourself as Astra.
-- **Blind:** If the first word of the task is `blind`, remove that word and get two independent first passes. Launch two fresh `general` subagents, one using `claude-agent/opus` and one using `openai/gpt-6.2-astra`. Give them the same brief without either model's prior findings, proposed solutions, or conclusions. Collect both reports before comparing them.
+- **Blind:** Launch two fresh `general` subagents, one using `claude-agent/opus` and one using `openai/gpt-6.2-astra`. Give them the same brief without either model's prior findings, proposed solutions, or conclusions. Collect both reports before comparing them.
 
 If a requested reviewer fails or is unavailable, identify the missing pass. Do not substitute another model or present a partial run as a completed cross-check.
 
