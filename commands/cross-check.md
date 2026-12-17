@@ -1,7 +1,7 @@
 ---
 description: Review code or a plan with Opus, then verify it with Astra
 agent: build
-model: openai/gpt-6.2-astra
+model: openai/gpt-6.3-astra
 ---
 
 Task: $ARGUMENTS
@@ -17,7 +17,7 @@ Review the full PR or branch change together with local work on that same branch
 State the selected target and give each reviewer the same scope, base/head revisions where applicable, and relevant user requirements. Ask reviewers to inspect the repository themselves.
 
 - **Default:** Ask a fresh `general` subagent using `claude-agent/opus` to review the target or draft the requested plan. When its report arrives, verify it yourself as Astra.
-- **Blind:** Launch two fresh `general` subagents, one using `claude-agent/opus` and one using `openai/gpt-6.2-astra`. Give them the same brief without either model's prior findings, proposed solutions, or conclusions. Collect both reports before comparing them.
+- **Blind:** Launch two fresh `general` subagents, one using `claude-agent/opus` and one using `openai/gpt-6.3-astra`. Give them the same brief without either model's prior findings, proposed solutions, or conclusions. Collect both reports before comparing them.
 
 If a requested reviewer fails or is unavailable, identify the missing pass. Do not substitute another model or present a partial run as a completed cross-check.
 

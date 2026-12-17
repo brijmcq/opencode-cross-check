@@ -17,7 +17,7 @@ The command asks the reviewers to report in the current conversation without edi
 
 ## Install globally
 
-Requires OpenCode V2 with `openai/gpt-6.2-astra` and `claude-agent/opus` available in `/models`, and permission to launch the built-in `general` subagent. The command uses your existing provider accounts. Review context is sent to those providers.
+Requires OpenCode V2 with `openai/gpt-6.3-astra` and `claude-agent/opus` available in `/models`, and permission to launch the built-in `general` subagent. The command uses your existing provider accounts. Review context is sent to those providers.
 
 ```sh
 git clone https://github.com/brijmcq/opencode-cross-check.git
